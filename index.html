@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snippet Manager</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prismjs/1.29.0/themes/prism.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prismjs/1.29.0/themes/prism-dark.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light-mode">
+    <div class="app">
+        <!-- Column 1: Folder Tree -->
+        <div class="folder-tree">
+            <div class="header">
+                <h2>Folders</h2>
+                <button id="newFolderBtn">+ New Folder</button>
+            </div>
+            <div id="folderList"></div>
+        </div>
+
+        <!-- Column 2: Snippets List -->
+        <div class="snippets-list">
+            <div class="header">
+                <h2>Snippets</h2>
+                <button id="newSnippetBtn">+ New Snippet</button>
+            </div>
+            <div id="snippetsList"></div>
+        </div>
+
+        <!-- Column 3: Snippet Content -->
+        <div class="snippet-content">
+            <div class="header">
+                <div class="theme-toggle">
+                    <button id="themeToggle">🌙</button>
+                </div>
+            </div>
+            <div id="snippetView"></div>
+        </div>
+    </div>
+
+    <!-- Modal for adding/editing snippets -->
+    <div id="snippetModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add/Edit Snippet</h2>
+            <form id="snippetForm">
+                <input type="text" id="snippetTitle" placeholder="Snippet Title" required>
+                <select id="snippetLanguage">
+                    <option value="javascript">JavaScript</option>
+                    <option value="html">HTML</option>
+                    <option value="css">CSS</option>
+                    <option value="python">Python</option>
+                    <option value="java">Java</option>
+                </select>
+                <textarea id="snippetCode" placeholder="Enter your code here" required></textarea>
+                <button type="submit">Save Snippet</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for adding folders -->
+    <div id="folderModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add New Folder</h2>
+            <form id="folderForm">
+                <input type="text" id="folderName" placeholder="Folder Name" required>
+                <button type="submit">Create Folder</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prismjs/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prismjs/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prismjs/1.29.0/components/prism-java.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
